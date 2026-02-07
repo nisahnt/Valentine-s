@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💝</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      max-width: 340px;
+      animation: pop 0.4s ease;
+    }
+    @keyframes pop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    h1 { margin-bottom: 15px; }
+    p { color: #555; }
+    button {
+      padding: 10px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    .yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+    .no {
+      background-color: #eee;
+    }
+    .next {
+      background-color: #ff8fab;
+      color: white;
+      margin-top: 15px;
+    }
+    .message {
+      margin-top: 10px;
+      min-height: 22px;
+      font-style: italic;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card"></div>  <script>
+    const card = document.getElementById('card');
+
+    const excuses = [
+      "Wait wait… that was a misclick 😌",
+      "Pretty sure the universe says YES 💫",
+      "But I already imagined us smiling 🥺",
+      "That 'No' button is just joking 😏",
+      "Be honest… you smiled, didn’t you? 💕"
+    ];
+
+    let excuseIndex = 0;
+
+    function pageOne() {
+      card.innerHTML = `
+        <h1>Will you be my Valentine? ❤️</h1>
+        <button class="yes" onclick="pageYes()">Yes</button>
+        <button class="no" id="noBtn">No</button>
+        <div class="message" id="message"></div>
+      `;
+
+      const noBtn = document.getElementById('noBtn');
+      const message = document.getElementById('message');
+
+      noBtn.addEventListener('click', () => {
+        message.textContent = excuses[excuseIndex % excuses.length];
+        excuseIndex++;
+        noBtn.style.transform = `translate(${Math.random()*80-40}px, ${Math.random()*80-40}px)`;
+      });
+    }
+
+    function pageYes() {
+      card.innerHTML = `
+        <h1>I knew you’d say yes 💖</h1>
+        <p>But wait… there’s more ✨</p>
+        <button class="next" onclick="pageTwo()">Next ➜</button>
+      `;
+    }
+
+    function pageTwo() {
+      card.innerHTML = `
+        <h1>Why you’re amazing 🌸</h1>
+        <p>• Your smile can fix bad days<br>
+           • You’re kind without even trying<br>
+           • You make everything more fun<br>
+           • You’re effortlessly special ✨</p>
+        <button class="next" onclick="pageThree()">Next ➜</button>
+      `;
+    }
+
+    function pageThree() {
+      card.innerHTML = `
+        <h1>One last thing 💌</h1>
+        <p>Out of everyone in the world,<br>
+        you’re the one I’d pick again and again.</p>
+        <button class="next" onclick="pageFinal()">Final ➜</button>
+      `;
+    }
+
+    function pageFinal() {
+      card.innerHTML = `
+        <h1>I knew you loved me 💞</h1>
+        <p>Happy Valentine’s Day ❤️</p>
+      `;
+    }
+
+    pageOne();
+  </script></body>
+</html>
